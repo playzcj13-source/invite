@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aaja chup chap</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 100%);
+      color: #ffffff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Subtle Web Background Overlay */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url('data:image/svg+xml,%3Csvg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M0 0 L100 100 M100 0 L0 100 M50 0 L50 100 M0 50 L100 50" stroke="rgba(255,255,255,0.03)" stroke-width="1"/%3E%3C/svg%3E');
+      opacity: 0.6;
+      z-index: 0;
+    }
+
+    /* THE CARD */
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1.5px solid rgba(230, 36, 41, 0.3);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(230, 36, 41, 0.15);
+      backdrop-filter: blur(12px);
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      z-index: 1;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    /* Spider Icon on First Screen */
+    .spidey-badge {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+      filter: drop-shadow(0 0 10px rgba(230, 36, 41, 0.5));
+      animation: pulse 2s infinite alternate;
+    }
+
+    /* GIF CONTAINER */
+    .gif-container {
+      width: 100%;
+      max-width: 280px;
+      height: 200px;
+      margin: 0 auto 1.5rem;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      border: 2px solid #e62429;
+    }
+
+    .gif-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+    }
+
+    h1 span.name {
+      color: #0084ff;
+      text-shadow: 0 0 12px rgba(0, 132, 255, 0.6);
+    }
+
+    .movie-ask {
+      font-size: 1.05rem;
+      color: #bbbbbb;
+      margin-bottom: 2.5rem;
+      line-height: 1.5;
+    }
+
+    .movie-ask strong {
+      color: #e62429;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      min-height: 120px;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: 0.5px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #yesBtn {
+      background: #e62429;
+      color: #ffffff;
+      box-shadow: 0 5px 15px rgba(230, 36, 41, 0.4);
+      transition: transform 0.2s ease, background 0.2s ease;
+      z-index: 2;
+    }
+
+    #yesBtn:hover {
+      background: #ff3b3f;
+      transform: scale(1.08);
+      box-shadow: 0 8px 22px rgba(230, 36, 41, 0.7);
+    }
+
+    /* UNCLICKABLE EVADING "NO" BUTTON */
+    #noBtn {
+      background: #1a1a24;
+      color: #a0a0b0;
+      border: 1px solid #333345;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      position: absolute;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 10;
+      touch-action: none;
+    }
+
+    #successCard {
+      display: none;
+    }
+
+    #successCard h1 {
+      color: #4caf50;
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    #successCard p {
+      color: #cccccc;
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MAIN REQUEST CARD -->
+  <div class="card" id="mainCard">
+    <div class="spidey-badge">🕷️</div>
+    <h1>Hey <span class="name">Sumit</span>!</h1>
+    <p class="movie-ask">Will you watch<br><strong>Spider-Man: Brand New Day</strong><br>with me?</p>
+
+    <div class="button-group" id="btnContainer">
+      <button id="yesBtn">Hell Yeah! 🍿</button>
+      <button id="noBtn">No way</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS CONFIRMATION CARD -->
+  <div class="card" id="successCard">
+    <div class="gif-container">
+      <img src="spidey.gif" alt="Spider-Man Celebration">
+    </div>
+    <h1>LET'S GOOO! 🎉</h1>
+    <p>bas tickets kharidlena imax ki 2</p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const container = document.getElementById('btnContainer');
+    const mainCard = document.getElementById('mainCard');
+    const successCard = document.getElementById('successCard');
+
+    // List of safe positions INSIDE the card container relative to center
+    const offsets = [
+      { x: 80, y: 0 },
+      { x: -80, y: 0 },
+      { x: 0, y: -45 },
+      { x: 0, y: 45 },
+      { x: 70, y: -40 },
+      { x: -70, y: -40 },
+      { x: 70, y: 40 },
+      { x: -70, y: 40 }
+    ];
+
+    let lastIndex = 0;
+
+    function dodge(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+
+      // Pick a new position inside the container that is different from current one
+      let newIndex;
+      do {
+        newIndex = Math.floor(Math.random() * offsets.length);
+      } while (newIndex === lastIndex);
+
+      lastIndex = newIndex;
+      const target = offsets[newIndex];
+
+      const randomRotate = (Math.random() - 0.5) * 30; // Fun tilt angle
+
+      // Instantly dodge to new offset within card bounds
+      noBtn.style.transform = `translate(${target.x}px, ${target.y}px) rotate(${randomRotate}deg)`;
+    }
+
+    // Set initial offset position on right side
+    noBtn.style.transform = `translate(80px, 0px)`;
+
+    // Detect mouse/finger getting anywhere near the button
+    noBtn.addEventListener('mouseenter', dodge);
+    noBtn.addEventListener('mouseover', dodge);
+    noBtn.addEventListener('mousemove', dodge);
+    noBtn.addEventListener('touchstart', dodge, { passive: false });
+    noBtn.addEventListener('pointerdown', dodge, { passive: false });
+    noBtn.addEventListener('click', dodge);
+
+    // Show Success screen on YES
+    yesBtn.addEventListener('click', () => {
+      mainCard.style.display = 'none';
+      successCard.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
